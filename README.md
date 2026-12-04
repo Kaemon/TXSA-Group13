@@ -27,7 +27,7 @@ Text Analytics and Sentiment Analysis group assignment.
 |---|---|---|---|
 | **Linear SVM** | 0.713 | **0.736** | **0.800** |
 | Logistic Regression | 0.700 | 0.724 | 0.773 |
-| Random Forest | 0.692 | 0.713 | 0.769 |
+| Random Forest | 0.692 | 0.719 | 0.770 |
 | Naive Bayes | 0.515 | 0.695 | 0.772 |
 
 ### Best hyperparameters
@@ -39,7 +39,7 @@ Tuned on the training set with 5-fold stratified cross-validation, scored by mac
 | Naive Bayes | GridSearchCV (10 combinations) | alpha=0.5, fit_prior=False |
 | Logistic Regression | GridSearchCV (8) | C=1, class_weight='balanced' |
 | Linear SVM | GridSearchCV (8) | C=0.1, class_weight='balanced' |
-| Random Forest | RandomizedSearchCV (15 of 162) | n_estimators=300, max_depth=100, min_samples_split=5, max_features='log2', class_weight='balanced_subsample' |
+| Random Forest | RandomizedSearchCV (15 of 162) | n_estimators=100, max_depth=None, min_samples_split=5, max_features='log2', class_weight='balanced' |
 
 ### Per-class F1 after tuning
 
@@ -48,11 +48,11 @@ Tuned on the training set with 5-fold stratified cross-validation, scored by mac
 | Naive Bayes | 0.862 | 0.543 | 0.680 |
 | Logistic Regression | 0.852 | 0.610 | 0.710 |
 | Linear SVM | 0.877 | 0.611 | 0.718 |
-| Random Forest | 0.853 | 0.609 | 0.676 |
+| Random Forest | 0.853 | 0.619 | 0.685 |
 
 ### Key findings (for Q4)
 
-1. Linear SVM is the best model and ranks first in all three classes.
+1. Linear SVM is the best model overall (highest macro F1 and accuracy) and is best on negative and positive tweets. Random Forest is slightly better on neutral tweets (F1 0.619 vs 0.611).
 2. All models do best on negative and worst on neutral. Neutral tweets are most often misclassified as negative (e.g. 205 of 609 for Linear SVM), because the two classes share similar vocabulary.
 3. All four models chose settings that correct the class imbalance (`class_weight='balanced'` or `fit_prior=False`). Naive Bayes improved the most (+0.18 macro F1) because, before tuning, it predicted almost every tweet as negative.
 
